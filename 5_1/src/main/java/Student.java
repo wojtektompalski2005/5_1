@@ -19,6 +19,7 @@ public class Student {
   public int GetAge() { return Age; }
   public int GetIndexNumber() { return IndexNumber; }
   public String GetDate() { return Date; }
+  public void SetAge(int age) { Age = age; }
 
   public String ToString() {
     return Name + " " + LastName + " " + Integer.toString(Age) + " " + Integer.toString(IndexNumber) + " " + Date;

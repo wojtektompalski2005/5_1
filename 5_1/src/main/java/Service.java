@@ -54,4 +54,26 @@ public boolean deleteStudent(String name, String lastName) throws IOException {
     }
     return removed;
   }
+  public boolean updateStudentAge(String name, String lastName, int newAge) throws IOException {
+    var students = this.getStudents();
+    boolean updated = false;
+
+    for (Student s : students) {
+      if (s.GetName().equals(name) && s.GetLastName().equals(lastName)) {
+        s.SetAge(newAge);
+        updated = true;
+      }
+    }
+
+    if (updated) {
+      var f = new FileWriter("db.txt", false);
+      var b = new BufferedWriter(f);
+      for (Student s : students) {
+        b.write(s.ToString());
+        b.newLine();
+      }
+      b.close();
+    }
+    return updated;
+  }
 }
