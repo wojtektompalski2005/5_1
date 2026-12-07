@@ -30,7 +30,13 @@ public class Service {
     return ret;
   }
 
-  public Student findStudentByName(String name) {
-    return null;
+  public Student findStudentByName(String name) throws IOException {
+  var students = this.getStudents();
+  for (Student current : students) {
+    if (current.GetName().equals(name)) {
+      return current;
+    }
   }
+  return null;
+}
 }
