@@ -14,7 +14,7 @@ public class Student {
     Date = date;
   }
 
-  public String GetName() { return Name; }
+ public String GetName() { return Name; }
   public String GetLastName() { return LastName; }
   public int GetAge() { return Age; }
   public int GetIndexNumber() { return IndexNumber; }
